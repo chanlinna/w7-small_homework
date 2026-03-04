@@ -14,11 +14,14 @@ class LibraryScreen extends StatelessWidget {
     PlayerState playerState = context.watch<PlayerState>();
 
     return ChangeNotifierProvider<LibraryViewModel>(
-      create: (_) =>
-        LibraryViewModel(
+      create: (_) {
+        final viewModel = LibraryViewModel(
           songRepository: songRepository,
           playerState: playerState,
-        ),
+        );
+        viewModel.init();
+        return viewModel;
+      },
       child: const LibraryContent(),
     );
   }
