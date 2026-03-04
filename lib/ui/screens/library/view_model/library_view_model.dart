@@ -17,6 +17,9 @@ class LibraryViewModel extends ChangeNotifier {
   void init() {
     _songs = songRepository.fetchSongs();
 
+    playerState.addListener(() {
+      notifyListeners();
+    });
     notifyListeners();
   }
 
