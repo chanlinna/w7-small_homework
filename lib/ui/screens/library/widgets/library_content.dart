@@ -1,24 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:w7_small_homework/data/repositories/songs/song_repository.dart';
 import 'package:w7_small_homework/model/songs/song.dart';
-import 'package:w7_small_homework/ui/states/player_state.dart';
+import 'package:w7_small_homework/ui/screens/library/view_model/library_view_model.dart';
 import 'package:w7_small_homework/ui/states/settings_state.dart';
 import 'package:w7_small_homework/ui/theme/theme.dart';
-
 
 class LibraryContent extends StatelessWidget {
   const LibraryContent({super.key});
 
   @override
   Widget build(BuildContext context) {
-
-    SongRepository songRepository = context.read<SongRepository>();
-    List<Song> songs = songRepository.fetchSongs();
+    LibraryViewModel viewModel = context.watch<LibraryViewModel>();
 
     AppSettingsState settingsState = context.watch<AppSettingsState>();
-
-    PlayerState playerState = context.watch<PlayerState>();
 
     return Container(
       color: settingsState.theme.backgroundColor,
@@ -32,12 +26,12 @@ class LibraryContent extends StatelessWidget {
 
           Expanded(
             child: ListView.builder(
-              itemCount: songs.length,
+              itemCount: viewModel.songs.length,
               itemBuilder: (context, index) => SongTile(
-                song: songs[index],
-                isPlaying: playerState.currentSong == songs[index],
+                song: viewModel.songs[index],
+                isPlaying: viewModel.currentSong == viewModel.songs[index],
                 onTap: () {
-                  playerState.start(songs[index]);
+                  viewModel.playSong(viewModel.songs[index]);
                 },
               ),
             ),
