@@ -1,5 +1,7 @@
 import 'package:provider/provider.dart';
 import 'package:nested/nested.dart';
+import 'package:w7_small_homework/data/repositories/user_history/user_history_repository.dart';
+import 'package:w7_small_homework/data/repositories/user_history/user_history_repository_mock.dart';
  
 import 'main_common.dart';
 import 'data/repositories/settings/app_settings_repository_mock.dart';
@@ -11,18 +13,21 @@ import 'ui/states/settings_state.dart';
 /// Configure provider dependencies for dev environment
 List<SingleChildWidget> get devProviders {
   final appSettingsRepository = AppSettingsRepositoryMock();
+  final userHistoryRepo = UserHistoryRepositoryMock();
 
   return [
     // 1 - Inject the song repository
     Provider<SongRepository>(create: (_) => SongRepositoryMock()),
 
     // 2 - Inject the player state
-    ChangeNotifierProvider<PlayerState>(create: (_) => PlayerState()),
+    ChangeNotifierProvider<PlayerState>(create: (_) => PlayerState(userHistoryRepository: userHistoryRepo)),
 
     // 3 - Inject the  app setting state
     ChangeNotifierProvider<AppSettingsState>(
       create: (_) =>AppSettingsState(repository: appSettingsRepository)
     ),
+
+    Provider<UserHistoryRepository>(create: (_) => userHistoryRepo),
   ];
 }
 
