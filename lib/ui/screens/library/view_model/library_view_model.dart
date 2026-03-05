@@ -20,7 +20,6 @@ class LibraryViewModel extends ChangeNotifier {
     playerState.addListener(() {
       notifyListeners();
     });
-    notifyListeners();
   }
 
   void playSong(Song song) {
